@@ -24,6 +24,9 @@
   </header>
 
   <div class="layout">
+    <button type="button" class="filters-toggle" id="filters-toggle" aria-controls="filters" aria-expanded="false">
+      <span>Filters</span><span class="filters-count" id="filters-count"></span><span class="chev" aria-hidden="true">▾</span>
+    </button>
     <aside class="filters" id="filters">
       <section>
         <label id="f-mode-label">Game stage</label>
@@ -123,6 +126,7 @@
         <label title="Hide weapons that are used up when used: Shuriken, throwing knives, javelins, grenades, bombs and the like"><input type="checkbox" id="f-hide-throwables"> Hide consumable weapons</label>
         <label title="Show one card per armor set instead of each helmet, chest and leg piece. A set shows when any of its pieces matches the filters."><input type="checkbox" id="f-group-sets"> Group armor into sets</label>
       </section>
+      <button type="button" class="filters-done" id="filters-done">Show results</button>
       <div class="filter-actions">
         <button id="f-reset" class="link-button" type="button">Reset filters</button>
         <button id="f-share" class="link-button" type="button" title="Copy a link that opens the site with these filters">Copy link to these filters</button>

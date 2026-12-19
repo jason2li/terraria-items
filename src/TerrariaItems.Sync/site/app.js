@@ -1226,6 +1226,17 @@
     bind('#f-hide-coins', 'hideCoins', 'checked');
     bind('#f-hide-throwables', 'hideThrowables', 'checked');
 
+    $('#filters-toggle').onclick = () => {
+      const open = $('#filters').classList.toggle('open');
+      $('#filters-toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    $('#filters-done').onclick = () => {
+      $('#filters').classList.remove('open');
+      $('#filters-toggle').setAttribute('aria-expanded', 'false');
+      $('#filters-toggle').scrollIntoView({ block: 'start' });
+    };
+
     $('#f-reset').onclick = () => {
       // Reset clears the filters but keeps the chosen sort order.
       Object.assign(state, defaults, { sort: state.sort, version: lines.length ? 'line:' + lines[0].id : '', limit: PAGE_SIZE });
@@ -1328,6 +1339,10 @@
     $('#f-hide-statues').checked = state.hideStatues;
     $('#f-hide-coins').checked = state.hideCoins;
     $('#f-hide-throwables').checked = state.hideThrowables;
+    // Phones show the filters behind a button; it says how many differ from the defaults.
+    const active = Object.keys(defaults).filter((k) => !['q', 'sort', 'version'].includes(k) &&
+      (Array.isArray(defaults[k]) ? state[k].length > 0 : state[k] !== defaults[k])).length;
+    $('#filters-count').textContent = active ? active + ' active' : '';
   }
 
   // ---------------------------------------------------------------- share links & nav
@@ -1404,6 +1419,7 @@
     const listRoute = isPanel(r.view) ? parseListHash() : r;
     const tab = listRoute.view === 'new' || LIST_VIEWS.includes(listRoute.view) ? listRoute.view : 'browse';
     document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
+    document.body.dataset.tab = tab; // phones hide the Filters button on pages the filters don't apply to
     if (listRoute.view === 'new') renderWhatsNew(listRoute.sel);
     else if (listRoute.view === 'list') renderMyList();
     else if (listRoute.view === 'compare') renderCompare();
