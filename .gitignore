@@ -1,8 +1,8 @@
 bin/
 obj/
-publish/
-dist/
-data/
+/publish/
+/dist/
+/data/
 *.zip
 .vs/
 *.user
