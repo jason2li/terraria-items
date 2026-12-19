@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terraria Items</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/"><img class="brand-icon" src="favicon.png" alt="" width="32" height="32">Terraria&nbsp;Items</a>
+    <nav class="tabs">
+      <a href="#/" data-tab="browse">Browse</a>
+      <a href="#/new" data-tab="new">What's new</a>
+      <a href="#/updates" data-tab="updates" title="What changed in recent syncs">Updates <span class="nav-count" id="nav-updates-count"></span></a>
+      <a href="#/list" data-tab="list" title="Items you want, and what to gather for them">My list <span class="nav-count" id="nav-list-count"></span></a>
+      <a href="#/compare" data-tab="compare">Compare <span class="nav-count" id="nav-compare-count"></span></a>
+    </nav>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search items… (name, tooltip, category, id)" autocomplete="off" spellcheck="false" autofocus>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="filters" id="filters">
+      <section>
+        <label id="f-mode-label">Game stage</label>
+        <div class="segmented" id="f-mode" data-key="mode" role="radiogroup" aria-labelledby="f-mode-label">
+          <button type="button" role="radio" data-value="">All</button>
+          <button type="button" role="radio" data-value="pre">Pre-Hardmode</button>
+          <button type="button" role="radio" data-value="hm">Hardmode</button>
+        </div>
+      </section>
+      <section>
+        <label for="f-stage" title="Estimated from drops, recipes and shops — the wiki does not record this directly.">Available by</label>
+        <select id="f-stage"><option value="">Any point in the game</option></select>
+      </section>
+      <section>
+        <label id="f-class-label" title="Weapons of that damage class, plus armor and accessories that boost it. Pick several to combine them.">Class</label>
+        <div class="segmented" id="f-class" data-key="cls" data-multi role="group" aria-labelledby="f-class-label">
+          <button type="button" data-value="">All</button>
+          <button type="button" data-value="Melee">Melee</button>
+          <button type="button" data-value="Ranged">Ranged</button>
+          <button type="button" data-value="Magic">Magic</button>
+          <button type="button" data-value="Summon">Summon</button>
+        </div>
+      </section>
+      <section>
+        <label id="f-source-label" title="How the item is obtained. Pick several to combine them.">How to get</label>
+        <div class="segmented" id="f-source" data-key="source" data-multi role="group" aria-labelledby="f-source-label">
+          <button type="button" data-value="">Any</button>
+          <button type="button" data-value="crafted" title="Has a crafting recipe">Crafted</button>
+          <button type="button" data-value="dropped" title="Dropped by a mob or boss">Dropped</button>
+          <button type="button" data-value="found" title="Found in a chest, crate, treasure bag or other container">Found</button>
+          <button type="button" data-value="sold" title="Sold by a town NPC">Sold</button>
+          <button type="button" data-value="fished" title="Caught by fishing">Fished</button>
+        </div>
+      </section>
+      <section>
+        <label for="f-biome" title="Where the mobs that drop it live, or where it is fished.">Biome / event</label>
+        <select id="f-biome"><option value="">Anywhere</option></select>
+      </section>
+      <section>
+        <label for="f-craft">Crafting</label>
+        <select id="f-craft">
+          <option value="">Any</option>
+          <option value="craftable">Craftable</option>
+          <option value="ingredient">Used as ingredient</option>
+          <option value="station">Is a crafting station</option>
+        </select>
+      </section>
+      <section>
+        <label for="f-category" title="A narrower kind than Type: Broadswords, Yoyos, Pickaxes, Bullets, Paints…">Kind</label>
+        <select id="f-category"><option value="">All kinds</option></select>
+      </section>
+      <section>
+        <label for="f-type">Type</label>
+        <select id="f-type"><option value="">All types</option></select>
+      </section>
+      <section>
+        <label id="f-list-label">My list</label>
+        <div class="segmented" id="f-list" data-key="list" role="radiogroup" aria-labelledby="f-list-label">
+          <button type="button" role="radio" data-value="">All</button>
+          <button type="button" role="radio" data-value="want" title="Items marked ☆ Want">Wanted</button>
+          <button type="button" role="radio" data-value="need" title="Wanted and not yet marked ○ Have">Need</button>
+          <button type="button" role="radio" data-value="have" title="Items marked ○ Have">Have</button>
+        </div>
+      </section>
+      <section>
+        <label for="f-version-mode">Version</label>
+        <select id="f-version-mode">
+          <option value="any">Any version</option>
+          <option value="in">Introduced in</option>
+          <option value="upto">Introduced up to</option>
+          <option value="changed">Changed in</option>
+        </select>
+        <select id="f-version" disabled></select>
+      </section>
+      <section>
+        <label for="f-sort">Sort by</label>
+        <select id="f-sort">
+          <option value="relevance">Relevance</option>
+          <option value="name">Name</option>
+          <option value="id">Item ID</option>
+          <option value="rarity">Rarity</option>
+          <option value="stage">Progression (earliest first)</option>
+          <option value="damage">Damage (highest first)</option>
+          <option value="dps">Est. DPS (highest first)</option>
+          <option value="defense">Defense (highest first)</option>
+          <option value="sell">Sell value (highest first)</option>
+          <option value="chance">Drop chance (highest first)</option>
+          <option value="version">Version introduced</option>
+        </select>
+      </section>
+      <section class="checks">
+        <label><input type="checkbox" id="f-hidden"> Show unobtainable / removed</label>
+        <label title="Hide vanity clothing, vanity accessories and vanity sets"><input type="checkbox" id="f-hide-vanity"> Hide vanity items</label>
+        <label title="Hide enemy banners and decorative banners"><input type="checkbox" id="f-hide-banners"> Hide banners</label>
+        <label title="Hide statues that do nothing when wired (decorative and letter/number statues). Statues that spawn mobs, critters or items stay visible."><input type="checkbox" id="f-hide-statues"> Hide decorative statues</label>
+        <label title="Hide Copper, Silver, Gold and Platinum Coins"><input type="checkbox" id="f-hide-coins"> Hide coins</label>
+        <label title="Hide weapons that are used up when used: Shuriken, throwing knives, javelins, grenades, bombs and the like"><input type="checkbox" id="f-hide-throwables"> Hide consumable weapons</label>
+        <label title="Show one card per armor set instead of each helmet, chest and leg piece. A set shows when any of its pieces matches the filters."><input type="checkbox" id="f-group-sets"> Group armor into sets</label>
+      </section>
+      <div class="filter-actions">
+        <button id="f-reset" class="link-button" type="button">Reset filters</button>
+        <button id="f-share" class="link-button" type="button" title="Copy a link that opens the site with these filters">Copy link to these filters</button>
+      </div>
+      <footer class="meta" id="meta"></footer>
+    </aside>
+
+    <main id="main"></main>
+  </div>
+
+  <div id="detail-backdrop" class="detail-backdrop" hidden></div>
+  <article id="detail" class="detail" hidden aria-live="polite"></article>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

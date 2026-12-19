@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Unraid Community Applications template. -->
+<Container version="2">
+  <Name>terraria-items</Name>
+  <Repository>ghcr.io/jason2li/terraria-items:latest</Repository>
+  <Registry>https://github.com/jason2li/terraria-items/pkgs/container/terraria-items</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/jason2li/terraria-items/issues</Support>
+  <Project>https://github.com/jason2li/terraria-items</Project>
+  <Overview>A fast, searchable browser for every Terraria item: search as you type, recipes in both directions (what it is made from and what it is used in), crafting stations, related items, and what is new or changed in each PC version. Data and icons come from the official Terraria Wiki (terraria.wiki.gg, CC BY-NC-SA 3.0) and are re-synced automatically. The first sync takes about 30 minutes; later syncs take a few minutes.</Overview>
+  <Category>Tools:Utilities Other:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/jason2li/terraria-items/main/unraid/terraria-items.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/jason2li/terraria-items/main/unraid/icon.png</Icon>
+  <ExtraParams/>
+  <PostArgs/>
+  <Requires/>
+  <Config Name="WebUI Port" Target="8080" Default="8080" Mode="tcp" Description="Port for the website." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/terraria-items" Mode="rw" Description="Item data, icons and the wiki cache (about 30 MB)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/terraria-items</Config>
+  <Config Name="Sync interval (hours)" Target="SYNC_INTERVAL_HOURS" Default="24" Mode="" Description="How often to re-sync from the wiki. 0 = only the first sync. Minimum 1." Type="Variable" Display="always" Required="false" Mask="false">24</Config>
+  <Config Name="Max drop percent" Target="SYNC_MAX_DROP_PERCENT" Default="10" Mode="" Description="A sync is rejected (and the previous data kept) if the item or recipe count falls by more than this percentage." Type="Variable" Display="advanced" Required="false" Mask="false">10</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID that owns the appdata files." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID that owns the appdata files." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="022" Mode="" Description="File creation mask." Type="Variable" Display="advanced" Required="false" Mask="false">022</Config>
+</Container>

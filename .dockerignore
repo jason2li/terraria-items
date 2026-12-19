@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.git/
+.github/
+.vs/
+data/
+dist/
+publish/
+tests/
+unraid/
+*.zip
+*.md
+Dockerfile
